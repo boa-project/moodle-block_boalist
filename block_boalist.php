@@ -69,58 +69,92 @@ class block_boalist extends block_base {
         $query = str_replace('{randomtoken}', '_' . time(), $this->config->query);
         $query = str_replace('{randomtokenday}', '_' . date('z'), $query);
 
+        $size = !empty($this->config->size) ? (int)$this->config->size : 6;
+
         $curl = new curl();
         $json = $curl->get($query);
 
-        if (!$json) {
-            $this->content->text   = '';
-            debugging('Error in response for query: ' . $query);
+        if ($curl->get_errno()) {
+            debugging('cURL error for BoA query: ' . $curl->error);
             return $this->content;
         }
 
-        try {
-            $resources = json_decode($json);
-        } catch (Exception $e) {
-            $resources = null;
+        $info = $curl->get_info();
+        if (!empty($info['http_code']) && ($info['http_code'] < 200 || $info['http_code'] >= 300)) {
+            debugging('HTTP ' . $info['http_code'] . ' for BoA query: ' . $query);
+            return $this->content;
+        }
+
+        if (!$json) {
+            debugging('Empty response for BoA query: ' . $query);
+            return $this->content;
+        }
+
+        $resources = json_decode($json);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            debugging('Invalid JSON for BoA query: ' . json_last_error_msg());
+            return $this->content;
         }
 
         $html = '';
         if ($resources && is_array($resources)) {
             $i = 0;
             foreach ($resources as $resource) {
+                if (!is_object($resource) || empty($resource->about)) {
+                    continue;
+                }
+
                 $i++;
-                if ($i > $this->config->size) {
+                if ($i > $size) {
                     break;
                 }
 
-                $html .= html_writer::start_tag('div', array('class' => 'one-resource', 'data-about' => $resource->about));
+                $title = '';
+                if (!empty($resource->metadata) && !empty($resource->metadata->general) &&
+                        !empty($resource->metadata->general->title) &&
+                        isset($resource->metadata->general->title->none)) {
+                    $title = $resource->metadata->general->title->none;
+                }
 
-                $html .= html_writer::start_tag('div', array('class' => 'customicon-box'));
-                $html .= html_writer::empty_tag('img', array('src' => $this->choosepreview($resource)));
+                $views = 0;
+                if (!empty($resource->social) && isset($resource->social->views)) {
+                    $views = $resource->social->views;
+                }
+
+                $score = 0;
+                if (!empty($resource->social) && is_object($resource->social->score) &&
+                        property_exists($resource->social->score, 'avg') &&
+                        !empty($resource->social->score->count)) {
+                    $score = $resource->social->score->avg . '/' . $resource->social->score->count;
+                }
+
+                $html .= html_writer::start_tag('div', ['class' => 'one-resource', 'data-about' => $resource->about]);
+
+                $html .= html_writer::start_tag('div', ['class' => 'customicon-box']);
+                $html .= html_writer::empty_tag('img', ['src' => $this->choosepreview($resource), 'alt' => $title]);
                 $html .= html_writer::end_tag('div');
 
-                $html .= html_writer::start_tag('div', array('class' => 'panel-body'));
-                $html .= html_writer::tag('label', $resource->metadata->general->title->none);
+                $html .= html_writer::start_tag('div', ['class' => 'panel-body']);
+                $html .= html_writer::tag('label', $title);
                 $html .= html_writer::end_tag('div');
 
-                $html .= html_writer::start_tag('div', array('class' => 'panel-foot'));
+                $html .= html_writer::start_tag('div', ['class' => 'panel-foot']);
 
                 // Info into foot panel.
-                if (property_exists($resource->metadata, 'technical') &&
+                if (!empty($resource->metadata) && property_exists($resource->metadata, 'technical') &&
+                        is_object($resource->metadata->technical) &&
                         property_exists($resource->metadata->technical, 'format')) {
-                    $html .= html_writer::start_tag('span', array('class' => 'social type'));
+                    $html .= html_writer::start_tag('span', ['class' => 'social type']);
                     $html .= html_writer::tag('label', $resource->metadata->technical->format);
                     $html .= html_writer::end_tag('span');
                 }
 
-                $html .= html_writer::start_tag('span', array('class' => 'social views'));
+                $html .= html_writer::start_tag('span', ['class' => 'social views']);
                 $html .= $OUTPUT->pix_icon('i/hide', get_string('views', 'block_boalist'));
-                $html .= html_writer::tag('label', $resource->social->views);
+                $html .= html_writer::tag('label', $views);
                 $html .= html_writer::end_tag('span');
 
-                $score = is_object($resource->social->score) && property_exists($resource->social->score, 'avg') > 0 ?
-                            $resource->social->score->avg . '/' . $resource->social->score->count : 0;
-                $html .= html_writer::start_tag('span', array('class' => 'social score'));
+                $html .= html_writer::start_tag('span', ['class' => 'social score']);
                 $html .= $OUTPUT->pix_icon('i/star', get_string('likes', 'block_boalist'));
                 $html .= html_writer::tag('label', $score);
                 $html .= html_writer::end_tag('span');
@@ -128,7 +162,7 @@ class block_boalist extends block_base {
                 $html .= html_writer::end_tag('div');
 
                 // Cover to open action.
-                $html .= html_writer::start_tag('div', array('class' => 'panel-cover'));
+                $html .= html_writer::start_tag('div', ['class' => 'panel-cover']);
                 $html .= $OUTPUT->pix_icon('i/preview', get_string('view'));
                 $html .= html_writer::end_tag('div');
 
@@ -136,7 +170,7 @@ class block_boalist extends block_base {
             }
 
             // Load one time if multiple instances be added in the page.
-            if (!self::$genericloaded) {
+            if (!self::$genericloaded && $html !== '') {
                 // Load templates and other general information.
                 $renderable = new \block_boalist\output\main();
                 $renderer = $this->page->get_renderer('block_boalist');
@@ -145,6 +179,8 @@ class block_boalist extends block_base {
 
                 self::$genericloaded = true;
             }
+        } else {
+            debugging('BoA query did not return a resource list: ' . $query);
         }
 
         $this->content->text = $html;
@@ -156,27 +192,56 @@ class block_boalist extends block_base {
         return false;
     }
 
+    /**
+     * Choose a preview image URL for a resource card.
+     *
+     * @param object $item BoA resource object.
+     * @return string
+     */
     private function choosepreview($item) {
-        if (property_exists($item->manifest, 'alternate')) {
+        $fallback = '';
+        if (!empty($item->manifest) && !empty($item->manifest->customicon)) {
+            $fallback = $item->manifest->customicon . '?s=256';
+        } else if (!empty($item->about)) {
+            $fallback = $item->about . '.img?s=256';
+        }
 
-            if (strpos($item->id, '/content/') !== false) {
-                $alternatebase = substr($item->id, strpos($item->id, '/content/') + 9);
-            } else if (property_exists($item->manifest, 'entrypoint')) {
-                $alternatebase = $item->manifest->entrypoint;
-            } else {
-                return $item->manifest->customicon . '?s=256';
-            }
+        if (empty($item->manifest) || !is_object($item->manifest)) {
+            return $fallback;
+        }
 
-            $alterpath = $item->about . '/!/.alternate/' . $alternatebase;
-
-            if (in_array('preview.png', $item->manifest->alternate)) {
-                return $alterpath . '/preview.png';
-            } else if (in_array('thumb.png', $item->manifest->alternate)) {
-                return $alterpath . '/thumb.png';
+        $alternate = [];
+        if (!empty($item->manifest->alternate)) {
+            if (is_array($item->manifest->alternate)) {
+                $alternate = $item->manifest->alternate;
+            } else if (is_string($item->manifest->alternate)) {
+                $alternate = [$item->manifest->alternate];
             }
         }
 
-        return $item->manifest->customicon . '?s=256';
+        if (empty($alternate)) {
+            return $fallback;
+        }
+
+        $resourceid = !empty($item->id) ? (string)$item->id : '';
+        if (strpos($resourceid, '/content/') !== false) {
+            $alternatebase = substr($resourceid, strpos($resourceid, '/content/') + 9);
+        } else if (!empty($item->manifest->entrypoint)) {
+            $alternatebase = $item->manifest->entrypoint;
+        } else {
+            return $fallback;
+        }
+
+        $about = !empty($item->about) ? $item->about : '';
+        $alterpath = $about . '/!/.alternate/' . $alternatebase;
+
+        if (in_array('preview.png', $alternate, true)) {
+            return $alterpath . '/preview.png';
+        } else if (in_array('thumb.png', $alternate, true)) {
+            return $alterpath . '/thumb.png';
+        }
+
+        return $fallback;
     }
 
 }

@@ -112,13 +112,15 @@
 
 .block_boalist-modal .preview iframe {
     width: 100%;
-    min-height: 400px;
+    height: 50vh;
     border: none;
 }
 
 .block_boalist-modal .preview video,
 .block_boalist-modal .preview img {
     max-width: 100%;
+    width: 100%;
+    height: 100%;
 }
 
 .block_boalist-modal .social-box {

@@ -44,7 +44,6 @@ class block_boalist_edit_form extends block_edit_form {
 
         $mform->addElement('text', 'config_size', get_string('resultssize', 'block_boalist'));
         $mform->setType('config_size', PARAM_INT);
-
-        $mform->addElement('checkbox', 'config_showmore', get_string('showmore', 'block_boalist'));
+        $mform->setDefault('config_size', 6);
     }
 }
