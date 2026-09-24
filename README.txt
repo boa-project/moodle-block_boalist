@@ -2,7 +2,7 @@ BLOCK BoA List
 ============================
 A block to display a list of BoA resources according a custom query.
 
-Package tested in: moodle 3.9+
+Package tested in: moodle: 3.7+ to 5.1+
 
 QUICK INSTALL
 ==============
@@ -10,7 +10,7 @@ Download zip package, extract the boalist folder and upload this folder into blo
 
 ABOUT
 =============
-Developed by: David Herney - david dot bernal at bambuco dot co
+Developed by: David Herney - david dot herney at bambuco dot co
 GIT: https://github.com/boa-project/moodle-block_boalist
 
 IN VERSION
