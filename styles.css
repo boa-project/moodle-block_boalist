@@ -8,11 +8,10 @@
 .block_boalist .one-resource {
     width: 200px;
     margin: 0 10px 10px;
-    color: #404674;
+    color: var(--mds-text-default, var(--bs-body-color));
     overflow: hidden;
-    background-color: #f7f9fa;
-    -webkit-box-shadow: 4px 4px 4px #bbb;
-    box-shadow: 4px 4px 4px #bbb;
+    background-color: var(--mds-bg-surface-subtle, var(--bs-tertiary-bg));
+    box-shadow: 4px 4px 4px var(--mds-border-default, var(--bs-border-color));
     border-radius: 20px;
     padding: 0 0 40px;
     position: relative;
@@ -34,7 +33,7 @@
 }
 
 .block_boalist .panel-body a {
-    color: #4c6295;
+    color: var(--mds-text-link-primary-default, var(--bs-link-color));
     font-weight: bold;
 }
 
@@ -53,15 +52,15 @@
 }
 
 .block_boalist .panel-foot .btn {
-    background-color: #587fe3;
-    color: #fff;
+    background-color: var(--mds-bg-interactive-primary-default, var(--bs-primary));
+    color: var(--mds-text-inverse, #fff);
     border: none;
     font-weight: bold;
     border-radius: 3px;
 }
 
 .block_boalist .panel-foot .btn:hover {
-    background-color: #4c6295;
+    background-color: var(--mds-bg-interactive-primary-hover, var(--bs-primary));
 }
 
 .block_boalist .panel-cover {
@@ -129,7 +128,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-evenly;
-    border-bottom: 2px solid #eee;
+    border-bottom: 2px solid var(--mds-border-default, var(--bs-border-color));
 }
 
 .block_boalist-modal .foot {
@@ -137,13 +136,13 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-evenly;
-    border-top: 2px solid #eee;
+    border-top: 2px solid var(--mds-border-default, var(--bs-border-color));
     padding-top: 5px;
     margin-top: 10px;
 }
 
 .block_boalist-modal .foot > span {
-    border-bottom: 1px solid #bbb;
+    border-bottom: 1px solid var(--mds-border-default, var(--bs-border-color));
     margin-right: 5px;
 }
 
@@ -154,7 +153,7 @@
 .block_boalist-modal .keywords,
 .block_boalist-modal .rate {
     padding-top: 10px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--mds-border-default, var(--bs-border-color));
 }
 
 .block_boalist-modal .rate [data-value] {

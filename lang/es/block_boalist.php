@@ -23,35 +23,33 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-$string['pluginname'] = 'Listado de BoA';
-
-//Capabilities
+$string['alternate_hight'] = 'Alto';
+$string['alternate_medium'] = 'Mediano';
+$string['alternate_preview'] = 'Vista previa';
+$string['alternate_small'] = 'Pequeño';
+$string['alternate_thumb'] = 'Vista rápida';
 $string['boalist:addinstance'] = 'Adicionar un nuevo bloque Listado de BoA';
 $string['boalist:myaddinstance'] = 'Adicionar un nuevo bloque Listado de BoA al área personal';
-
 $string['customtitle'] = 'Título personalizado';
-$string['query'] = 'Consulta';
-$string['query_help'] = 'Una consulta HTTP válida para BoA';
-$string['resultssize'] = 'Cantidad de resultados';
-$string['showmore'] = 'Mostrar más resultados';
-$string['newblocktitle'] = 'Recursos de BoA';
-$string['privacy:metadata'] = 'El bloque Listado de BoA solo muestra recursos externos, no almacena información en sí mismo.';
-$string['likes'] = 'Calificación';
-$string['views'] = 'Vistas';
 $string['dialogviewtitle'] = 'Ver';
-$string['keywords'] = 'Palabras claves';
 $string['download'] = 'Descargar';
-$string['socialnetworks'] = 'Redes sociales';
-$string['socialnetworks_help'] = 'Una red social por línea, con la estructura: nombre-icono|URL. La URL puede usar las claves: {url} y {name}.';
-$string['alternate_small'] = 'Pequeño';
-$string['alternate_medium'] = 'Mediano';
-$string['alternate_hight'] = 'Alto';
-$string['alternate_preview'] = 'Vista previa';
-$string['alternate_thumb'] = 'Vista rápida';
-$string['original'] = 'Original';
-$string['rate'] = 'Calificación';
+$string['errorloadingresource'] = 'No se pudo cargar el recurso.';
+$string['keywords'] = 'Palabras claves';
 $string['like1'] = 'No me gusta nada';
 $string['like2'] = 'No me gusta';
 $string['like3'] = 'Indiferente';
 $string['like4'] = 'Me gusta';
 $string['like5'] = 'Me gusta mucho';
+$string['likes'] = 'Calificación';
+$string['newblocktitle'] = 'Recursos de BoA';
+$string['original'] = 'Original';
+$string['pluginname'] = 'Listado de BoA';
+$string['privacy:metadata'] = 'El bloque Listado de BoA solo muestra recursos externos, no almacena información en sí mismo.';
+$string['query'] = 'Consulta';
+$string['query_help'] = 'Una consulta HTTP válida para BoA';
+$string['rate'] = 'Calificación';
+$string['resultssize'] = 'Cantidad de resultados';
+$string['showmore'] = 'Mostrar más resultados';
+$string['socialnetworks'] = 'Redes sociales';
+$string['socialnetworks_help'] = 'Una red social por línea, con la estructura: nombre-icono|URL. La URL puede usar las claves: {url} y {name}.';
+$string['views'] = 'Vistas';

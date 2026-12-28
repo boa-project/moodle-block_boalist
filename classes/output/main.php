@@ -71,6 +71,7 @@ class main implements renderable, templatable {
         $PAGE->requires->string_for_js('alternate_hight', 'block_boalist');
         $PAGE->requires->string_for_js('alternate_preview', 'block_boalist');
         $PAGE->requires->string_for_js('alternate_thumb', 'block_boalist');
+        $PAGE->requires->string_for_js('errorloadingresource', 'block_boalist');
 
         $defaultvariables = [
             'loadingimg' => $OUTPUT->pix_icon('i/loading', get_string('loadinghelp')),

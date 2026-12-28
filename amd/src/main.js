@@ -21,8 +21,8 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-define(['jquery', 'core/modal_factory', 'core/modal_events', 'core/templates'],
-        function($, ModalFactory, ModalEvents, Templates) {
+define(['jquery', 'core/modal', 'core/modal_events', 'core/templates'],
+        function($, Modal, ModalEvents, Templates) {
 
     /**
      * Return the "none" locale value from a BoA metadata field, or empty string.
@@ -224,9 +224,20 @@ define(['jquery', 'core/modal_factory', 'core/modal_events', 'core/templates'],
      * @returns {boolean}
      */
     var isdownloadable = function(data) {
-        // ToDo: validate by content type.
         var manifest = data.manifest || {};
         return !manifest.conexion_type || manifest.conexion_type != 'external';
+    };
+
+    /**
+     * Return a block language string already loaded for JS, or a fallback.
+     *
+     * @param {string} key Language string identifier.
+     * @param {string} fallback Value used when the string is not available.
+     * @returns {string}
+     */
+    var getBoalistString = function(key, fallback) {
+        var lang = (M.str && M.str.block_boalist) ? M.str.block_boalist : {};
+        return (key in lang) ? lang[key] : fallback;
     };
 
     /**
@@ -307,14 +318,15 @@ define(['jquery', 'core/modal_factory', 'core/modal_events', 'core/templates'],
                     return;
                 }
 
+                var titlepromise = $.Deferred();
+
                 var request = $.get(about)
                     .then(function(data) {
                         data = buildModalContext(data, socialnetworks, 'block_boalist');
+                        titlepromise.resolve(metanone(data.metadata.general.title));
 
                         var template = Templates.render('block_boalist/viewresource', data)
                             .then(function(html) {
-                                modalresource.setTitle(metanone(data.metadata.general.title));
-
                                 var $html = $(html);
 
                                 $html.find('[boa-act="rate"]').on('click', function() {
@@ -339,11 +351,13 @@ define(['jquery', 'core/modal_factory', 'core/modal_events', 'core/templates'],
                         return template.promise();
                     })
                     .catch(function() {
+                        titlepromise.resolve('');
                         return $('<div class="alert alert-danger"></div>')
-                            .text('No se pudo cargar el recurso.');
+                            .text(getBoalistString('errorloadingresource', ''));
                     });
 
-                ModalFactory.create({
+                Modal.create({
+                    title: titlepromise.promise(),
                     body: request.promise()
                 })
                 .then(function(modal) {

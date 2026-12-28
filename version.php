@@ -23,6 +23,7 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2020061505;
-$plugin->requires  = 2019052002;
+$plugin->version   = 2026122800;
+$plugin->requires  = 2026100200;
 $plugin->component = 'block_boalist';
+$plugin->supported = [503, 503];

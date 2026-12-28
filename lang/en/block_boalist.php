@@ -23,35 +23,33 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-$string['pluginname'] = 'BoA list';
-
-//Capabilities
+$string['alternate_hight'] = 'High';
+$string['alternate_medium'] = 'Medium';
+$string['alternate_preview'] = 'Preview';
+$string['alternate_small'] = 'Small';
+$string['alternate_thumb'] = 'Thumb';
 $string['boalist:addinstance'] = 'Add a new BoA list block';
 $string['boalist:myaddinstance'] = 'Add a new BoA list block to Dashboard';
-
 $string['customtitle'] = 'Custom block title';
-$string['query'] = 'Query';
-$string['query_help'] = 'A valid BoA HTTP Query';
-$string['resultssize'] = 'Result size';
-$string['showmore'] = 'Show more results';
-$string['newblocktitle'] = 'BoA resources';
-$string['privacy:metadata'] = 'The BoA list block only shows external resources and does not store any data itself.';
-$string['likes'] = 'Likes';
-$string['views'] = 'Views';
 $string['dialogviewtitle'] = 'View';
-$string['keywords'] = 'Keywords';
 $string['download'] = 'Download';
-$string['socialnetworks'] = 'Social networks';
-$string['socialnetworks_help'] = 'One network by line, with the next structure: icon-name|URL. The URL can use the keys: {url} and {name}.';
-$string['alternate_small'] = 'Small';
-$string['alternate_medium'] = 'Medium';
-$string['alternate_hight'] = 'Hight';
-$string['alternate_preview'] = 'Preview';
-$string['alternate_thumb'] = 'Thumb';
-$string['original'] = 'Original';
-$string['rate'] = 'Rate';
+$string['errorloadingresource'] = 'Could not load the resource.';
+$string['keywords'] = 'Keywords';
 $string['like1'] = 'Dislike';
 $string['like2'] = '2';
 $string['like3'] = 'Indifferent';
 $string['like4'] = '3';
 $string['like5'] = 'Like';
+$string['likes'] = 'Likes';
+$string['newblocktitle'] = 'BoA resources';
+$string['original'] = 'Original';
+$string['pluginname'] = 'BoA list';
+$string['privacy:metadata'] = 'The BoA list block only shows external resources and does not store any data itself.';
+$string['query'] = 'Query';
+$string['query_help'] = 'A valid BoA HTTP Query';
+$string['rate'] = 'Rate';
+$string['resultssize'] = 'Result size';
+$string['showmore'] = 'Show more results';
+$string['socialnetworks'] = 'Social networks';
+$string['socialnetworks_help'] = 'One network by line, with the next structure: icon-name|URL. The URL can use the keys: {url} and {name}.';
+$string['views'] = 'Views';

@@ -30,8 +30,6 @@
  */
 class block_boalist_edit_form extends block_edit_form {
     protected function specific_definition($mform) {
-        global $CFG;
-
         // Fields for editing HTML block title and contents.
         $mform->addElement('header', 'configheader', get_string('blocksettings', 'block'));
 

@@ -41,7 +41,7 @@ class block_boalist extends block_base {
 
     function specialization() {
         if (isset($this->config->title)) {
-            $this->title = $this->title = format_string($this->config->title, true, ['context' => $this->context]);
+            $this->title = format_string($this->config->title, true, ['context' => $this->context]);
         } else {
             $this->title = get_string('newblocktitle', 'block_boalist');
         }
@@ -52,7 +52,7 @@ class block_boalist extends block_base {
     }
 
     function get_content() {
-        global $CFG, $OUTPUT;
+        global $OUTPUT;
 
         if ($this->content !== NULL) {
             return $this->content;
